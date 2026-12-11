@@ -779,4 +779,22 @@ function coverAddress(drama, sourceID) {
   throw new Error("详情暂未返回海报地址");
 }
 
-module.exports = { validCategory, categories, catalogPage, detail, resolveMedia, coverAddress };
+function coverDecrypt(address) {
+  const xorRule = {
+    type: "xor",
+    key: "32303139797361707037353237",
+    limit: 100,
+  };
+  const aesRule = {
+    type: "aes-cbc",
+    key: "66356439363564663735333336323730",
+    iv: "39376236303339346162633266626531",
+    padding: "pkcs7",
+  };
+  if (typeof address === "string" && address.indexOf("pic.zdmhyg.cn") >= 0) {
+    return [aesRule, xorRule];
+  }
+  return [xorRule, aesRule];
+}
+
+module.exports = { validCategory, categories, catalogPage, detail, resolveMedia, coverAddress, coverDecrypt };
